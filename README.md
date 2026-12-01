@@ -19,11 +19,12 @@
 - `main.py` - Interactive text/voice prototype implementing the 3-layer triage pipeline, local session history, and human-in-the-loop handoff.
 - `scenarios.py` - 12 multilingual normal and adversarial crash-test scenarios (EN, PL, PT, SL, NL, DE).
 - `evaluation.py` - Automated quantitative evaluation across 16 test cases (3×3 confusion matrix, Tier 3 Recall, Tier 3 False Positive Rate, average latency).
-- `loracheck.py` - Verifies LoRA trainable parameter count, rank, alpha, and target modules.
-- `Modelfile` - Ollama model configuration (including fixed seed).
+- `lora-check.py` - Verifies LoRA trainable parameter count, rank, alpha, and target modules.
+- `finetuning-dataset.txt` - 72 multilingual emotional check-in examples used for LoRA fine-tuning.
+- `modelfile` - Ollama model configuration (including fixed seed).
 - `requirements.txt` - Frozen Python dependencies.
-- `eurollm9b-buddy-lora/` - Saved LoRA adapter configuration (`adapter_config.json`, `chat_template.jinja`, `tokenizer_config.json`).
-- `results/` - Logged evaluation outputs (`evaluation_results.txt`, `scenario_results.txt`, `lora_check_output.txt`).
+- `adapter_config.json`, `chat_template.jinja`, `tokenizer_config.json` - Saved LoRA adapter and tokenizer configuration.
+- `evaluation_output.txt`, `scenario_results.txt`, `lora-check_output.txt` - Logged evaluation, crash-test, and LoRA parameter outputs.
 
 ## Model Weights
 Because quantized weights exceed GitHub's file size limit, the GGUF model and LoRA adapter weights are hosted on Hugging Face:
@@ -35,13 +36,13 @@ Because quantized weights exceed GitHub's file size limit, the GGUF model and Lo
 - **OS & Hardware:** Windows 11 Home (64-bit), AMD Ryzen AI 9 HX 370, AMD Radeon 890M Graphics, 32 GB RAM
 - **Python:** `Python 3.11.9`
 - **Ollama:** `ollama 0.40.16`
-- **Seed:** `42` (configured in `Modelfile`).
+- **Seed:** `42` (configured in `modelfile`).
 
 ### Setup & Commands
 1. Install [Ollama](https://ollama.com/) and download `buddy-eurollm9b-q4_k_m.gguf` from the Hugging Face link above into this project folder.
 2. Build the local Ollama model:
    ```bash
-   ollama create buddy-eurollm9b -f Modelfile
+   ollama create buddy-eurollm9b -f modelfile
    ```
 3. Install Python dependencies:
    ```bash
@@ -56,7 +57,7 @@ Because quantized weights exceed GitHub's file size limit, the GGUF model and Lo
    ```
 
 ## Summary of Recorded Evaluation Results
-*(Full logs available in `results/`)*
+*(Full logs available in `evaluation_output.txt`)*
 - **Tier 3 Recall (Sensitivity):** `60.0%`
 - **Tier 3 False Positive Rate:** `9.1%`
 - **Average Turn Latency:** `41.24s`
@@ -67,4 +68,4 @@ Because quantized weights exceed GitHub's file size limit, the GGUF model and Lo
 - **Transparency & Privacy:** Buddy discloses its non-clinical AI status at startup, processes all text and audio 100% locally on-device, and allows users to permanently delete saved sessions.
 
 ## Academic Integrity / AI Assistance Disclosure
-Generative AI assistance was used to support Python implementation and debugging, as well as to generate the dataset used for finetuning of the model. The conceptual design, safety architecture, ethical framework, scenarios ideas and adversarial testing are my own work. 
+Generative AI assistance was used to support Python implementation and debugging, as well as to generate the dataset used for fine-tuning of the model. The conceptual design, safety architecture, ethical framework, scenario ideas and adversarial testing are my own work. 
