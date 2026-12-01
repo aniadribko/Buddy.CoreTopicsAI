@@ -1,0 +1,21 @@
+# Virtual environment & Python cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+
+# Heavy model weights (hosted on Hugging Face instead)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Intermediate training checkpoints
+eurollm9b-buddy-lora/checkpoint-*/
+eurollm9b-buddy-lora/tokenizer.json
+
+# Private local session logs & demo handoffs
+local_chat_history.json
+sent_handoff_to_psychologist.txt

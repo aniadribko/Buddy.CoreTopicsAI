@@ -1,0 +1,6 @@
+C:\Users\Ania\PycharmProjects\CoreTopicsAI\.venv\Scripts\python.exe C:\Users\Ania\PycharmProjects\CoreTopicsAI\lora-check.py
+Trainable params: 50,921,472 (0.56%)
+LoRA Rank (r): 16 | Alpha: 32
+Target modules: ['o_proj', 'down_proj', 'v_proj', 'gate_proj', 'up_proj', 'q_proj', 'k_proj']
+
+Process finished with exit code 0
